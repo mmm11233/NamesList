@@ -8,14 +8,21 @@
 import SwiftUI
 
 struct ContentView: View {
+     @State var names: [String] = ["Mariami","Ninia","Nana","Gano","Taia"]
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        List {
+            ForEach(names, id: \.self) { name in
+                
+                HStack{
+                    Text(name)
+                    Spacer()
+                    Button("Tap me") {
+                        print("\(name) tapped")
+                    }
+                }
+            }
         }
-        .padding()
     }
 }
 
